@@ -131,6 +131,18 @@ Take the complement and send $Z\to\infty$ at fixed $Y$ to get
 $1-f(1-2r)\ge1/(4\sqrt{2Y+1})$. The left quotients are unbounded.
 [Endpoints](Erdos50/Endpoints.lean)
 
+## What a bound on families of prime patterns can detect
+
+Fix $x>0$, $0<\varepsilon\le2$ and use the union of the two cells.
+Allow the bits for primes in $S$ to vary, with a common assignment
+outside $S$ and $\prod_{p\in S}p\le Y^{2-\varepsilon}$, where $S$
+contains only primes at most $Y$. Uniform $o(1/Y)$ mass for the hits
+of every such family is equivalent to $o(1/Y)$ for the largest
+individual atom in the window. Both follow from a finite derivative
+at an interior point. The equivalence explains the obstruction to
+summing over arbitrarily many patterns.
+[Formal statements](Erdos50/Packing.lean) · [Proof and references](RESEARCH.md#packing-and-the-limit-of-single-atom-tests)
+
 ## Reproduce
 
 Use Elan with the pinned Lean and Mathlib v4.36.0, and Python 3.10 or newer.

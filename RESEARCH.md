@@ -170,12 +170,73 @@ review checked the construction and the dependence of the widths on $p$.
 The example concerns general distributions. The specific arithmetic law
 in #50 imposes extra constraints.
 
+## Packing and the limit of single-atom tests
+
+For $x>0$ consider the finite window $W_Y=[x-1/Y,x+1/Y)$.
+For a residue $n$ let $e_p(n)=1_{p\mid n}$, and for an arbitrary real
+vector $v$ put
+
+$$D_v(n)=\sum_{p\le Y}(\log p)(e_p(n)-v_p)^2.$$
+
+At fixed $0<\varepsilon\le 2$, the following three conditions are
+equivalent, even without the derivative hypothesis.
+
+1. The largest mass of a single value in $W_Y$ is $o(1/Y)$, counting
+   all residues giving the same value. Take zero for an empty window.
+2. Uniformly in $v$, residues hitting $W_Y$ with
+   $2D_v(n)\le(1-\varepsilon/2)\log Y$ have probability $o(1/Y)$.
+3. Uniformly over sets of free primes $S\subseteq\{p\le Y\}$ with
+   $\prod_{p\in S}p\le Y^{2-\varepsilon}$ and a common prescription
+   of the remaining bits, the hits satisfying the prescription have
+   probability $o(1/Y)$.
+
+Here probability is cardinality divided by $Q_Y$. In each uniform
+statement, given a positive tolerance, the threshold on $Y$ precedes
+the choice of the family. A finite derivative in the interior implies
+all three statements. See [Packing](Erdos50/Packing.lean), especially
+the results masks_iff_atoms and scores_iff_atoms.
+
+**Proof.** At an interior point of finite derivative, take $d=c/Y$
+with $0<c\le1/4$. For a hit $u$, the local comparison gives
+$P_Y(\{u\})/2\le f(u+d)-f(u-2d)$ for all sufficiently large $Y$.
+For fixed $c$ the right side is $3cy/Y+o(1/Y)$ uniformly over the
+window by the derivative at $x$. Let $c$ decrease to zero.
+
+For two distinct values $u>w$ in the window, cancel their common
+prime factors in the two Euler products. The resulting identity is
+$uA=wB$ for positive integers $A,B$, each at most the product of the
+primes on which the bits differ. Thus $(u-w)A=w(B-A)\ge w>x/2$ for
+large $Y$, and the log weight of the differing bits is at least
+$g=\log(xY/4)$. For a family of $N$ residues in the window, let $b$
+be the largest multiplicity of a value there. Summing over ordered
+pairs and expanding squares about the common template gives
+
+$$N(N-b)g\le \sum_{n,m}D_{e(m)}(n)\le 2N\sum_n D_v(n).$$
+
+Under condition 2's score restriction, the last term is at most
+$(1-\varepsilon/4)gN^2$ for large $Y$. Hence $N\le4b/\varepsilon$,
+giving 1 to 2. Choosing $v_p=1/2$ on the free primes gives
+$4D_v(n)=\sum_{p\in S}\log p$ on the prescribed family, giving 2 to 3.
+For 3 to 1, the empty set of free primes suffices. Equal values have
+identical bits because the largest differing prime would divide just
+one of the two cancelled cross products. Thus all residues at a single
+value fit the same prescription.
+
+The [11 December disagreement test](https://github.com/eliottcassidy2000/math/blob/247679343bbd6d48081829a9beef1d8960d0e308/05-knowledge/results/erdos50_multihead_cancelled_height_and_disagreement_erdos_20261211.md#L38-L51)
+uses binary centers. Real centers allow several values, and the
+[Plotkin bound](https://doi.org/10.1109/TIT.1960.1057584) controls their
+number. The independent reviewer pointed out that a single-atom
+obstruction can be recovered in the reverse direction as well.
+The Lean equivalences incorporate this limitation. A growing union of
+such families could still contribute on the scale $1/Y$.
+
 ## Open step
 
 Erdős #50 is still open. It remains to exclude a common strictly positive
 limit at any one center. A fixed bad block allows convergence after that
 block. The individual-atom obstruction of 18 December also admits every
-rational center that is not a finite Euler product. The next test is
+rational center that is not a finite Euler product. The packing
+equivalences leave exactly that obstruction in place. The next test is
 to bound the conditional contribution of patterns whose largest selected
 prime is below $Y^\alpha$ for $\alpha<1/2$. The example above shows why
 one needs a count of actual totient products hitting the translated
