@@ -112,8 +112,9 @@ compactly supported Lipschitz functions at scale $h$. For primes near $P$
 the relevant intervals have length of order $hP^2$ in the prime variable.
 The quoted short interval estimate requires $hP^2\gg P^{17/30+\delta}$
 for a fixed $\delta>0$, explaining the threshold $P\ge h^{-\alpha}$
-with $\alpha>30/43$. At $P\ll h^{-1/2}$ even the spacing of integer
-jumps exceeds $h$. Iterating the same estimate with the final width fixed
+with $\alpha>30/43$. For integers $P\to\infty$ with $P=o(h^{-1/2})$,
+the gap $\log(P^2/(P^2-1))\sim1/P^2$ between consecutive integer jumps
+exceeds $h$. Iterating the same estimate with the final width fixed
 therefore loses its hypothesis. The positive conditional bias in the product
 of the remaining small primes established in the note lacks an opposing
 upper bound here.
