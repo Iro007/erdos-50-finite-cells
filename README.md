@@ -139,11 +139,15 @@ Use Elan with the pinned Lean and Mathlib v4.36.0, and Python 3.10 or newer.
 lake exe cache get
 lake build
 lake env lean experiments/IndependentCheck.lean
+lake env lean experiments/ShiftWindows.lean
 python3 experiments/cells.py 20 37 2
 python3 experiments/audit_sweep.py 20 60
 ~~~
 
-The audit prints the axioms of the main results. The expected list is
+The audit prints the axioms of the main results. The separate
+[translated-window experiment](experiments/ShiftWindows.lean) checks
+a counterexample to a proposed extension using only differentiability.
+The expected axiom list is
 $\,\mathrm{propext},\,\mathrm{Classical.choice},\,\mathrm{Quot.sound}$.
 To replay each proof module separately, run
 

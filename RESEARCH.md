@@ -139,13 +139,44 @@ The $20$–$60$ sweep used 2,067,397 pieces. A tolerance of $3/2$ first
 fails at $37$ when starting at $20$. Changing the start to $40$ allows
 38,943 pieces through $60$. All these statements are finite computations.
 
+## Testing the use of a derivative on translated windows
+
+Fix a prime $p$. Undoing the factor $1-1/p$ at center $1/2$ takes a
+window of radius $h$ to a window of radius $hp/(p-1)$ about
+$c_p=p/(2(p-1))$. A tempting extension to small primes would use a
+derivative at the original center to estimate the mass of these windows
+from below. The following single counterexample rules out that inference
+from monotonicity, continuity and differentiability alone.
+
+Put $a_n=1/(n+1)$ for integers $n\ge0$ and
+
+$$G(t)=\sup_n\max\{\min(0,t),\min(a_n,2t-a_n+a_n^2/8)\}.$$
+
+Then $F(x)=(1+G(2\max(0,x)-1))/2$ is continuous, nondecreasing, zero to
+the left of 0 and one to the right of 1. The branches are uniformly
+2-Lipschitz and $|G(t)-t|\le t^2$. Thus $F(1/2)=1/2$ and $F'(1/2)=1$.
+The gap $a_m-a_n\ge a_m^2/2$ for $m<n$ makes $G$ constant on each
+$[a_n-a_n^2/16,a_n+a_n^2/16]$. For every prime $p$ we obtain
+
+$$F(z)=c_p\qquad\text{whenever}\qquad |z-c_p|\le 1/(32(p-1)^2).$$
+
+Consequently all these translated windows have zero mass when
+$h\le 1/(32p(p-1))$. This holds simultaneously up to any cutoff $P$
+if $h\le1/(32P(P-1))$. For $p=2$ the interval intersects the unit
+interval in $[31/32,1]$. The [Lean experiment](experiments/ShiftWindows.lean)
+proves the pointwise identities, including the constant extension and
+quadratic remainder. Zero mass follows by continuity. An independent
+review checked the construction and the dependence of the widths on $p$.
+The example concerns general distributions. The specific arithmetic law
+in #50 imposes extra constraints.
+
 ## Open step
 
 Erdős #50 is still open. It remains to exclude a common strictly positive
 limit at any one center. A fixed bad block allows convergence after that
 block. The individual-atom obstruction of 18 December also admits every
 rational center that is not a finite Euler product. The next test is
-to condition on being in a cell and estimate the contribution of patterns
-whose largest selected prime is below a power of $Y$. A transfer that
-iterates across powers must control the increasingly fine spacing of the
-accepted prime shifts or quantify exactly where it fails.
+to bound the conditional contribution of patterns whose largest selected
+prime is below $Y^\alpha$ for $\alpha<1/2$. The example above shows why
+one needs a count of actual totient products hitting the translated
+windows, or a different argument using the joint prime law.
